@@ -387,16 +387,16 @@ var CONFIG = {
   welcome: { greeting: "Haloo", line: "Aku punya kejutan kecil buat kamu", button: "Coba buka deh" },
   lockUntilDay: true, // true = surat baru bisa dibuka tanggal ulang tahun (kado & voucher tetap bisa dibuka kapan saja; coba lewat #uji)
   claimWA: "6282283528053", //
-  claimMsg: "\uD83C\uDF9F\uFE0F Diah mau klaim voucher makan malamnya dong, kapan kita pergi? Diah pengen makan malam di ....",
+  claimMsg: "Diah mau klaim voucher makan malamnya dong, kapan kita pergi? Diah pengen makan malam di .... \uD83C\uDF9F\uFE0F",
   replyPrefix: "Balasan untuk surat:",
-  music: "musik/birdscallyourname.mp3",
+  music: "musik/hannahmontana.mp3",
   candleColors: ["#c8396f", "#e8a23a"],
   age: 27,
   wish: "Semoga semua yang Diah harapkan terwujud ya",
   bouquetColors: ["#c8396f", "#f06a9b", "#e8a23a", "#fff7fb", "#8b5cc4"],
   gifts: [
     {icon: "💐", label: "Buket", color: "#c8396f", ribbon: "#f2b84f", bouquet: true, text: "Makasih ya, udah jadi orang yang bikin aku paling nyaman jadi diri sendiri."},
-    {icon: "🎟️", label: "Voucher", color: "#e8a23a", ribbon: "#c8396f", voucher: true, text: "Voucher makan malam di tempat yang Diah pilih, aku yang traktir!", note: "Kalo mau klaim tinggal ketuk tombol di bawah ya."}
+    {icon: "🎟️", label: "Voucher", color: "#e8a23a", ribbon: "#c8396f", voucher: true, text: "Voucher makan malam di tempat yang Diah pilih, aku yang traktir!", note: "Bisa kamu klaim kapan aja, tinggal ketuk tombol di bawah ya."}
   ],
   quizDone: "Inget semuanya yaa",
   quiz: [
@@ -735,7 +735,7 @@ $("openLetter").onclick = function(){
   step(); follow();
 };
 
-// Suratnya udah Diah baca, Diah mau bilang: + klaim voucher (dikirim lewat WhatsApp, muncul setelah surat selesai dibaca)
+// Balasan surat + klaim voucher (dikirim lewat WhatsApp, muncul setelah surat selesai dibaca)
 var replyShown = false;
 function showReply(auto){
   if (replyShown) return; replyShown = true;
@@ -744,12 +744,12 @@ function showReply(auto){
 }
 (function(){
   var ta = $("rtext"), note = $("rnote"), btn = $("rsend");
-  var wa = String(CONFIG.claimWA || "").replace(/\D/g, ""), via = wa ? "" : "";
+  var wa = String(CONFIG.claimWA || "").replace(/\D/g, ""), via = wa ? "WhatsApp" : "";
   $("rsub").textContent = "Tulis apa yang kamu rasakan." + (via ? " Balasannya sampai ke aku lewat " + via + "." : "");
   btn.textContent = via ? "Kirim lewat " + via : "Salin balasanku";
   $("claim").textContent = via ? "Klaim voucher lewat " + via : "Salin pesan klaim";
   $("claim").onclick = function(){
-    var msg = CONFIG.claimMsg || "Diah mau klaim vouchernya!", mn = $("mnote");
+    var msg = CONFIG.claimMsg || "Aku mau klaim vouchernya!", mn = $("mnote");
     mn.hidden = false;
     if (wa) {
       var u = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg);
