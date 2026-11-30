@@ -396,7 +396,7 @@ var CONFIG = {
   bouquetColors: ["#c8396f", "#f06a9b", "#e8a23a", "#fff7fb", "#8b5cc4"],
   gifts: [
     {icon: "💐", label: "Buket", color: "#c8396f", ribbon: "#f2b84f", bouquet: true, text: "Makasih ya, udah jadi orang yang bikin aku paling nyaman jadi diri sendiri."},
-    {icon: "🎟️", label: "Voucher", color: "#e8a23a", ribbon: "#c8396f", voucher: true, text: "Voucher makan malam di tempat yang Diah pilih, aku yang traktir!", note: "Bisa kamu klaim kapan aja, tinggal ketuk tombol di bawah ya."}
+    {icon: "🎟️", label: "Voucher", color: "#e8a23a", ribbon: "#c8396f", voucher: true, text: "Voucher makan malam di tempat yang Diah pilih, aku yang traktir!", note: "Kalo mau klaim inggal ketuk tombol di bawah ya."}
   ],
   quizDone: "Inget semuanya yaa",
   quiz: [
@@ -735,7 +735,7 @@ $("openLetter").onclick = function(){
   step(); follow();
 };
 
-// Balasan surat + klaim voucher (dikirim lewat WhatsApp, muncul setelah surat selesai dibaca)
+// Suratnya udah Diah baca, Diah mau bilang: + klaim voucher (dikirim lewat WhatsApp, muncul setelah surat selesai dibaca)
 var replyShown = false;
 function showReply(auto){
   if (replyShown) return; replyShown = true;
@@ -749,7 +749,7 @@ function showReply(auto){
   btn.textContent = via ? "Kirim lewat " + via : "Salin balasanku";
   $("claim").textContent = via ? "Klaim voucher lewat " + via : "Salin pesan klaim";
   $("claim").onclick = function(){
-    var msg = CONFIG.claimMsg || "Aku mau klaim vouchernya!", mn = $("mnote");
+    var msg = CONFIG.claimMsg || "Diah mau klaim vouchernya!", mn = $("mnote");
     mn.hidden = false;
     if (wa) {
       var u = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg);
