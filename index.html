@@ -315,7 +315,7 @@ footer{padding:30px 20px 50px;color:var(--soft);font-size:.9rem}
 </section>
 
 <section>
-  <h2>Aku punya dua kado kecil</h2>
+  <h2>Aku punya dua kado kecil buat kamu</h2>
   <p class="sub">Ketuk kadonya satu-satu</p>
   <div class="gifts" id="gifts"></div>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -695,6 +695,32 @@ $("quiz").addEventListener("click", function(e){
 });
 
 // Surat (diketik pelan-pelan)
+// Buka WhatsApp tanpa meninggalkan tab kosong dan tanpa memuat ulang halaman:
+// HP = langsung membuka aplikasi WhatsApp (whatsapp://), halaman ini tidak berpindah sehingga posisi scroll tetap.
+// Komputer = tab baru, lalu otomatis ditutup begitu pengunjung kembali ke halaman ini.
+function isMobile(){
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+}
+function waHint(el, url){ // cadangan di HP kalau aplikasi tidak terbuka sendiri
+  if (!isMobile()) return;
+  var a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Belum terbuka? Ketuk di sini.";
+  a.style.cssText = "display:block;margin-top:6px;color:var(--rose);font-weight:600";
+  el.appendChild(a);
+}
+function openWA(url){
+  if (isMobile()) { location.href = url.replace(/^https:\/\/wa\.me\/(\d+)\?text=/, "whatsapp://send?phone=$1&text="); return; }
+  var w = window.open(url, "_blank");
+  if (!w) { location.href = url; return; }
+  var away = false;
+  function check(){
+    if (document.hidden || !document.hasFocus()) { away = true; return; }
+    if (!away) return;
+    try { w.close(); } catch (e) {}
+    document.removeEventListener("visibilitychange", check); window.removeEventListener("focus", check); window.removeEventListener("blur", check);
+  }
+  document.addEventListener("visibilitychange", check); window.addEventListener("focus", check); window.addEventListener("blur", check);
+}
 function letterBtn(){
   var open = isOpen(), b = $("openLetter");
   b.textContent = open ? "Buka suratnya" : "\uD83D\uDD12 Terbuka " + CONFIG.day + " " + BULAN[CONFIG.month - 1];
@@ -749,8 +775,8 @@ function showReply(auto){
     mn.hidden = false;
     if (wa) {
       var u = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg);
-      if (!window.open(u, "_blank")) location.href = u;
-      mn.textContent = "WhatsApp-nya terbuka. Tinggal tekan kirim di sana ya \uD83D\uDC8C";
+      openWA(u);
+      mn.textContent = "WhatsApp-nya terbuka. Tinggal tekan kirim di sana ya \uD83D\uDC8C"; waHint(mn, u);
       boom(26, null, null, "heart");
     } else {
       copyText(msg).then(function(ok){ mn.textContent = ok ? "Pesan klaimnya sudah disalin. Tempel dan kirim ke aku ya \uD83D\uDC8C" : "Pesan klaimnya belum bisa disalin otomatis."; });
@@ -772,8 +798,8 @@ function showReply(auto){
     var msg = parts.join("\n\n");
     if (wa) {
       var u2 = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg);
-      if (!window.open(u2, "_blank")) location.href = u2;
-      note.textContent = "WhatsApp-nya terbuka. Tinggal tekan kirim di sana ya \uD83D\uDC8C";
+      openWA(u2);
+      note.textContent = "WhatsApp-nya terbuka. Tinggal tekan kirim di sana ya \uD83D\uDC8C"; waHint(note, u2);
       boom(26, null, null, "heart");
     } else {
       copyText(msg).then(function(ok){ note.textContent = ok ? "Pesanmu sudah disalin. Tempel dan kirim ke aku ya \uD83D\uDC8C" : "Salin pesanmu dari kolom di atas, lalu kirim ke aku ya."; });
