@@ -9,8 +9,7 @@
 <style>
 :root{--bg:#fdf0f4;--ink:#3b1f3f;--soft:#7a5a80;--card:#fff;--rose:#c8396f;--gold:#e8a23a;--line:#f0cfdb;--err:#d62839;--ok:#1f8a4c;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1430;--ink:#fbe9f1;--soft:#c3a6c9;--card:#2c1d44;--rose:#f06a9b;--gold:#f2b84f;--line:#473063;--err:#ff7a85;--ok:#5fd38d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1e1430;--ink:#fbe9f1;--soft:#c3a6c9;--card:#2c1d44;--rose:#f06a9b;--gold:#f2b84f;--line:#473063;--err:#ff7a85;--ok:#5fd38d;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1e1430;--ink:#fbe9f1;--soft:#c3a6c9;--card:#2c1d44;--rose:#f06a9b;--gold:#f2b84f;--line:#473063;--err:#ff7a85;--ok:#5fd38d;color-scheme:dark}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Nunito Sans",system-ui,sans-serif;text-align:center}
@@ -82,9 +81,6 @@ h2{font-size:clamp(1.7rem,6vw,2.3rem);margin-bottom:8px}
 .reply .rsub{margin:0 0 12px;color:var(--soft);font-size:.92rem}
 .reply textarea{width:100%;min-height:7.5rem;resize:none;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:12px 14px;font:500 1.3rem/1.4 Caveat,cursive;outline:0}
 .reply textarea:focus{border-color:var(--rose)}
-.rclaim{display:flex;gap:10px;align-items:center;margin:12px 0 14px;color:var(--ink);font-size:.95rem;cursor:pointer}
-.rclaim[hidden]{display:none}
-.rclaim input{width:18px;height:18px;accent-color:var(--rose)}
 .reply .btn{width:100%}
 .rnote{margin:10px 0 0;font-size:.88rem;color:var(--soft)}
 .music{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;display:none;z-index:5}
@@ -319,7 +315,7 @@ footer{padding:30px 20px 50px;color:var(--soft);font-size:.9rem}
 </section>
 
 <section>
-  <h2>Aku punya dua kado kecil buat kamu</h2>
+  <h2>Aku punya dua kado kecil</h2>
   <p class="sub">Ketuk kadonya satu-satu</p>
   <div class="gifts" id="gifts"></div>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -338,7 +334,7 @@ footer{padding:30px 20px 50px;color:var(--soft);font-size:.9rem}
 
 <section>
   <h2>Tebak-tebakan yuk</h2>
-  <p class="sub">Seberapa ingat kamu soal kita?</p>
+  <p class="sub">Seberapa ingat Diah soal kita?</p>
   <div id="quiz"></div>
 </section>
 
@@ -346,7 +342,7 @@ footer{padding:30px 20px 50px;color:var(--soft);font-size:.9rem}
   <h2>Susun kenangan</h2>
   <p class="sub">Ketuk dua potongan buat tukar posisinya, sampai fotonya utuh ya</p>
   <div class="pzframe" id="pzframe">
-    <div class="pzwrap" id="pzwrap"><div class="pz" id="pz"></div></div>
+    <div class="pzwrap"><div class="pz" id="pz"></div></div>
     <div class="pzcap"><b id="pzcapt"></b><small id="pzdate"></small></div>
   </div>
   <p class="pzst" id="pzst" aria-live="polite"></p>
@@ -357,7 +353,7 @@ footer{padding:30px 20px 50px;color:var(--soft);font-size:.9rem}
 
 <section>
   <h2>Kenangan kita</h2>
-  <p class="sub" id="gsub">Usap atau ketuk bukunya buat buka halaman berikutnya</p>
+  <p class="sub">Usap atau ketuk bukunya buat buka halaman berikutnya</p>
   <div class="book" id="book" tabindex="0" role="group" aria-label="Buku foto kenangan"></div>
   <p class="bkst" id="bkst" aria-live="polite"></p>
 </section>
@@ -370,14 +366,14 @@ footer{padding:30px 20px 50px;color:var(--soft);font-size:.9rem}
   <p class="skiphint" id="skiphint" hidden>Ketuk suratnya untuk menampilkan semuanya</p>
   <div class="reply" id="reply" hidden>
     <h3>Balas suratku</h3>
-    <p class="rsub" id="rsub">Tulis apa yang kamu rasakan. Balasannya sampai ke aku lewat WhatsApp.</p>
-    <textarea id="rtext" rows="4" maxlength="600" placeholder="Tulis balasanmu di sini..." aria-label="Balasan untuk surat"></textarea>
+    <p class="rsub" id="rsub">Kalo ada yang mau Diah sampaikan, tulis yaa.</p>
+    <textarea id="rtext" rows="4" maxlength="600" placeholder="Tulis balasannya di sini..." aria-label="Balasan untuk surat"></textarea>
     <button class="btn" id="rsend">Kirim lewat WhatsApp</button>
     <p class="rnote" id="rnote" hidden></p>
   </div>
 </section>
 
-<footer>Dibuat dengan sayang, khusus buat Diah</footer>
+<footer>Dibuat dengan sayang, untuk Diah</footer>
 
 <script>
 
@@ -387,7 +383,7 @@ var CONFIG = {
   welcome: { greeting: "Haloo", line: "Aku punya kejutan kecil buat kamu", button: "Coba buka deh" },
   lockUntilDay: true, // true = surat baru bisa dibuka tanggal ulang tahun (kado & voucher tetap bisa dibuka kapan saja; coba lewat #uji)
   claimWA: "6282283528053", //
-  claimMsg: "Diah mau klaim voucher makan malamnya dong, kapan kita pergi? Diah pengen makan malam di .... \uD83C\uDF9F\uFE0F",
+  claimMsg: "\uD83C\uDF9F\uFE0F Diah mau klaim voucher makan malamnya dong, kapan kita pergi? Diah pengen makan malam di....",
   replyPrefix: "Balasan untuk surat:",
   music: "musik/birdscallyourname.mp3",
   candleColors: ["#c8396f", "#e8a23a"],
@@ -395,14 +391,14 @@ var CONFIG = {
   wish: "Semoga semua yang Diah harapkan terwujud ya",
   bouquetColors: ["#c8396f", "#f06a9b", "#e8a23a", "#fff7fb", "#8b5cc4"],
   gifts: [
-    {icon: "💐", label: "Buket", color: "#c8396f", ribbon: "#f2b84f", bouquet: true, text: "Makasih ya, udah jadi orang yang bikin aku paling nyaman jadi diri sendiri."},
-    {icon: "🎟️", label: "Voucher", color: "#e8a23a", ribbon: "#c8396f", voucher: true, text: "Voucher makan malam di tempat yang Diah pilih, aku yang traktir!", note: "Bisa kamu klaim kapan aja, tinggal ketuk tombol di bawah ya."}
+    {icon: "💐", label: "Buket", color: "#c8396f", ribbon: "#f2b84f", bouquet: true, text: "Makasih ya, udah jadi orang yang bikin aku paling nyaman jadi diri sendiri"},
+    {icon: "🎟️", label: "Voucher", color: "#e8a23a", ribbon: "#c8396f", voucher: true, text: "Voucher makan malam di tempat yang Diah pilih, aku yang traktir!", note: " "}
   ],
-  quizDone: "Inget semuanya yaa",
+  quizDone: "Keren nih inget semuanya",
   quiz: [
-    {q:"Gimana kita bisa kenal?", options:["Di kampus","Di tempat kerja","Lewat teman","Lewat aplikasi"], answer:2, yes:"Betul! Jangan lupa bilang makasih ke mereka", no:["Bukan di kampus, hehe","Bukan di tempat kerja juga","","Aplikasi? Jangan-jangan kamu lupa ya"]},
-    {q:"Film pertama yang kita tonton bareng?", options:["Avatar: Fire and Ash","Danur: The Last Chapter","Spider-Man: Brand New Day","Ghost in the Cell"], answer:1, yes:"Betul! Ternyata kamu ingat juga", no:["Bukan, nggak ada makhluk biru di film kita","","Bukan itu, coba ingat-ingat lagi ya","Salah, Coba lagi ya"]},
-    {q:"Siapa yang lebih sering ngalah kalau lagi berantem?", options:["Aku, yang kirim ini","Kamu","Gantian","Nggak ada"], answer:0, yes:"Hehe, jujur banget", no:["","Kamu terlalu baik, Diah. Ayo jujur","Gantian? Idealnya sih iya","Masa nggak ada sih? Ayo diingat lagi"]}
+    {q:"Gimana kita bisa kenal?", options:["Di kampus","Di tempat kerja","Lewat teman","Lewat aplikasi"], answer:2, yes:"Betul! Jangan lupa bilang makasih ke mereka", no:["Bukan di kampus, hehe","Bukan di tempat kerja juga","","Aplikasi? Yang bener aja"]},
+    {q:"Film pertama yang kita tonton bareng?", options:["Avatar: Fire and Ash","Danur: The Last Chapter","Spider-Man: Brand New Day","Ghost in the Cell"], answer:1, yes:"Beberapa hari lalu baru ditanyain parah banget kalo ga inget", no:["Bukan, nggak ada makhluk biru di film kita","","Bukan itu, coba ingat-ingat lagi ya","Salah, Coba lagi"]},
+    {q:"Siapa yang lebih sering ngalah kalau lagi berantem?", options:["Aku, yang kirim ini","Kamu","Gantian","Nggak ada"], answer:0, yes:"Hehe, jujur banget", no:["","Ayo jujur Halimah Tussa'diah","Gantian? Idealnya sih iya","Masa nggak ada sih? Ayo diingat lagi"]}
   ],
   puzzle: {
     src: "foto/fotosatu.jpg",
@@ -415,7 +411,7 @@ var CONFIG = {
     {src: "foto/foto4.jpg", caption: "04 September 2026"},{src: "foto/foto5.jpg", caption: "05 September 2026"},{src: "foto/foto6.jpg", caption: "10 Oktober 2026"},
   ],
   bookTitle: "Kenangan Kita",
-  bookEnd: "Dan masih banyak halaman kosong yang nunggu kita isi bareng.",
+  bookEnd: "Dan masih banyak halaman kosong yang nunggu kita isi bareng",
   letter: [
     "Happy birthday sayangkuu❤️",
     "Selamat bertambah usia yaa, semoga segala impian yang sedang diperjuangkan bisa satu per satu terwujud.",
@@ -480,7 +476,7 @@ function tick(){
   if (d <= 0) {
     $("kicker").textContent = "Selamat ulang tahun,";
     $("count").style.display = "none";
-    $("note").textContent = (new Date() >= endDay && location.hash !== "#uji") ? "Kadonya masih nungguin kamu. Yuk, buka di bawah ya." : "Hari ini harinya kamu! Yuk, buka kado-kadonya di bawah ya.";
+    $("note").textContent = (new Date() >= endDay && location.hash !== "#uji") ? "Kadonya masih nungguin kamu. Yuk, buka di bawah ya" : "It's your day sayang!";
     return false;
   }
   var s = Math.floor(d / 1000), days = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
@@ -490,14 +486,14 @@ function tick(){
   CU.bar.style.setProperty("--p", (pr * 100).toFixed(2) + "%");
   $("cpt").textContent = pr > 0 ? Math.floor(pr * 100) + "% menuju hari spesialmu" : "Perjalanan menuju hari spesialmu baru dimulai";
   $("count").setAttribute("aria-label", days + " hari " + h + " jam " + m + " menit lagi menuju hari ulang tahun");
-  $("note").textContent = "Sebentar lagi hari spesialmu, " + CONFIG.day + " " + BULAN[CONFIG.month - 1] + "";
+  $("note").textContent = "Sebentar lagi hari spesialnya Diah nih, " + CONFIG.day + " " + BULAN[CONFIG.month - 1] + " " + CONFIG.year + " "; // +TAHUN+ diganti di bawah
   return true;
 }
 var iv = null;
 if (tick()) iv = setInterval(function(){ if (!tick()) { clearInterval(iv); window.bdayToday = true; } }, 1000); else window.bdayToday = true;
 
 // Kado
-var claimed = {}, cur = -1, lastFocus = null;
+var cur = -1, lastFocus = null;
 function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 var GIFT_COL = ["#c8396f", "#e8a23a", "#f06a9b", "#e8a23a"]; // warna kotak bawaan: mawar, emas hangat, merah muda
 var GIFT_RB = ["#f2b84f", "#c8396f", "#fff1dc", "#c8396f"]; // warna pita bawaan: emas, mawar, krem
